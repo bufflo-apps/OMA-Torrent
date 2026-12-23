@@ -1,0 +1,121 @@
+/* OMA-Torrent v1 - pastel caramel default, 10 common Bufflo themes (themes.css).
+   Program name lives in the title bar only. Version in the bottom corner. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,"Noto Sans","Noto Sans KR",sans-serif;font-size:14px;
+  background:var(--bg);color:var(--text)}
+#app{display:flex;flex-direction:column;height:100vh;padding:8px;gap:8px}
+.spacer{flex:1}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+button{font:inherit;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:5px 12px;cursor:pointer;
+  white-space:nowrap}
+button:hover{background:var(--hover)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+button.primary:hover{background:var(--accent2)}
+button.danger{color:var(--danger);border-color:var(--danger)}
+button.danger-solid{background:var(--danger);color:#fff;border-color:var(--danger);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+input,select{font:inherit;background:var(--input);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;padding:5px 9px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.bar-label{display:flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.bar-label.grow{flex:1}
+.bar-label.grow input{flex:1}
+.bar-btn{border:none;background:transparent}
+.num{width:84px}
+
+/* menu bar */
+#menubar{display:flex;align-items:center;gap:2px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:4px 8px;position:relative;z-index:30}
+.menu{position:relative}
+.menu-btn{border:none;background:transparent;border-radius:8px;padding:5px 12px}
+.menu-btn:hover{background:var(--hover)}
+.menu-pop{position:absolute;top:calc(100% + 4px);left:0;min-width:250px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.menu-pop button{display:flex;width:100%;justify-content:space-between;gap:24px;border:none;
+  background:transparent;text-align:left;border-radius:8px;padding:7px 10px}
+.menu-pop button:hover{background:var(--hover)}
+.menu-pop .sep{border-top:1px solid var(--line-soft);margin:5px 2px}
+.menu-pop .hint{color:var(--muted);font-size:12px}
+
+/* bars */
+#enginebar,#addbar,#setbar,#pendingbar{display:flex;gap:8px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+#pendingbar{background:var(--panel2);border-color:var(--accent)}
+#magnet{flex:1}
+#engine-text{font-weight:600}
+.dot{width:11px;height:11px;border-radius:99px;background:var(--pending);flex:none}
+.dot.on{background:#35b558;box-shadow:0 0 6px rgba(53,181,88,.7)}
+.dot.busy{background:var(--accent);animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+#global-speed{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* torrent list */
+#listwrap{flex:1;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+#rows{overflow:auto;flex:1}
+.row{display:grid;gap:10px;align-items:center;padding:7px 12px;
+  grid-template-columns:minmax(220px,1fr) 96px 190px 150px 86px 104px 128px}
+.row.head{color:var(--muted);font-size:12px;font-weight:600;
+  border-bottom:1px solid var(--line);background:var(--panel2)}
+.row.item{border-bottom:1px solid var(--line-soft)}
+.row.item:hover{background:var(--hover)}
+.tname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tname .terr{display:block;font-weight:400;font-size:12px;color:var(--danger);
+  overflow:hidden;text-overflow:ellipsis}
+.tsize,.tspeed,.teta{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{height:10px;background:var(--panel2);border:1px solid var(--line-soft);
+  border-radius:99px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .4s}
+.pfill.done{background:#35b558}
+.pct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;
+  border:1px solid var(--line);background:var(--panel2);white-space:nowrap}
+.badge.active{border-color:#35b558;color:#2c9448}
+.badge.error{border-color:var(--danger);color:var(--danger)}
+.badge.complete{border-color:#35b558;background:rgba(53,181,88,.12)}
+.actions{display:flex;gap:4px;justify-content:flex-end}
+.actions button{padding:4px 9px}
+.empty-note{padding:36px 18px;text-align:center;color:var(--muted);line-height:1.7}
+
+#statusbar{display:flex;align-items:center;gap:8px;padding:0 4px}
+#version{font-size:11px;color:var(--pending);background:var(--footer);
+  padding:1px 7px;border-radius:99px}
+
+/* common progress status card */
+#progress-wrap{position:fixed;right:18px;bottom:44px;width:340px;z-index:60;
+  background:var(--panel);border:2px solid var(--accent);border-radius:16px;
+  padding:14px;box-shadow:0 10px 30px rgba(90,50,20,.25)}
+#progress-wrap.error{border-color:var(--danger)}
+#progress-wrap.done{border-color:#35b558}
+#progress-title{font-weight:700;margin-bottom:8px;padding-right:24px}
+#progress-bar{height:16px;border-radius:999px;overflow:hidden;background:var(--panel2);
+  border:1px solid var(--line-soft)}
+#progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .2s}
+#progress-fill.indet{width:40%!important;animation:slide 1.1s infinite alternate ease-in-out}
+@keyframes slide{from{margin-left:0}to{margin-left:60%}}
+#progress-text{margin:8px 0 0;font-size:13px;color:var(--muted);word-break:break-all}
+#progress-close{position:absolute;top:8px;right:8px;border:none;background:transparent;
+  padding:2px 7px;color:var(--muted)}
+
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.32);display:flex;
+  align-items:center;justify-content:center;z-index:50}
+#modal-box{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:16px;padding:18px;width:min(580px,92vw);max-height:84vh;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#modal-box h3{margin:0}
+#modal-body{overflow:auto;line-height:1.55}
+#modal-body ul{margin:6px 0;padding-left:20px;max-height:36vh;overflow:auto;
+  font-size:13px;word-break:break-all}
+#modal-body .warn{color:var(--danger);font-weight:600}
+#modal-body label.check{display:flex;gap:8px;align-items:flex-start;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;padding:10px}
+#modal-btns{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
+  background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:99px;padding:8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:60;
+  max-width:88vw;text-align:center}
