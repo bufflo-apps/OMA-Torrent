@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-25",
+ "released_at": "2026-12-27",
  "summary": "qBittorrent-style core only: engine bar (Start/Stop, off by default), magnet add bar + .torrent file picker, save-folder and speed-limit bar, torrent table (name/size/progress/speed/ETA/status/actions), common progress status card with completion and failure notices. Rust+Tauri driving aria2c over localhost JSON-RPC, 10 themes (Cafe Caramel default), English default / Korean saved, name in title bar only, omatorrent-v2 · v0.2.0 in the bottom corner.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Torrent",
