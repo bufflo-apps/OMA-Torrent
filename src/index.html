@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Torrent</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="menubar">
+    <div class="menu" data-menu="file"><button class="menu-btn" data-i18n="menuFile">File</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="edit"><button class="menu-btn" data-i18n="menuEdit">Edit</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="tools"><button class="menu-btn" data-i18n="menuTools">Tools</button><div class="menu-pop hidden"></div></div>
+    <div class="menu" data-menu="help"><button class="menu-btn" data-i18n="menuHelp">Help</button><div class="menu-pop hidden"></div></div>
+    <div class="spacer"></div>
+    <label class="bar-label"><span data-i18n="theme">Theme</span>
+      <select id="theme-sel" title="Theme"></select></label>
+    <button id="lang-btn" class="bar-btn" title="Language / 언어">한국어</button>
+  </nav>
+
+  <section id="enginebar">
+    <span id="engine-dot" class="dot off"></span>
+    <span id="engine-text" data-i18n="engineOff">Engine is off</span>
+    <button id="engine-btn" class="primary" data-i18n="engineStart">▶ Start engine</button>
+    <span class="spacer"></span>
+    <span id="global-speed" class="muted"></span>
+  </section>
+
+  <section id="addbar">
+    <input id="magnet" data-i18n-ph="magnetPh" placeholder="Paste a magnet link (magnet:?xt=urn:btih:…)" autocomplete="off" spellcheck="false">
+    <button id="add-magnet-btn" class="primary" data-i18n="addMagnet">＋ Add magnet</button>
+    <button id="add-file-btn" data-i18n="addFile">📄 Add .torrent files…</button>
+  </section>
+  <section id="pendingbar" class="hidden">
+    <span id="pending-text"></span>
+    <button id="pending-add" class="primary" data-i18n="addThis">Add this</button>
+    <button id="pending-dismiss" data-i18n="dismiss">Dismiss</button>
+  </section>
+
+  <section id="setbar">
+    <label class="bar-label grow"><span data-i18n="saveFolder">Save folder</span>
+      <input id="save-dir" autocomplete="off" spellcheck="false"></label>
+    <button id="browse-btn" data-i18n="browse">Browse…</button>
+    <label class="bar-label"><span data-i18n="downLimit">Down limit</span>
+      <input id="down-limit" type="number" min="0" step="50" class="num"> <span class="muted">KB/s</span></label>
+    <label class="bar-label"><span data-i18n="upLimit">Up limit</span>
+      <input id="up-limit" type="number" min="0" step="50" class="num"> <span class="muted">KB/s</span></label>
+    <button id="limits-btn" data-i18n="applyLimits">Apply limits</button>
+    <span class="muted" data-i18n="limitHint">0 = unlimited</span>
+  </section>
+
+  <section id="filterbar">
+    <input id="search" data-i18n-ph="searchPh" placeholder="Search name or folder…" autocomplete="off" spellcheck="false">
+    <div id="filter-chips" role="group">
+      <button data-filter="all" class="chip on"></button>
+      <button data-filter="active" class="chip"></button>
+      <button data-filter="waiting" class="chip"></button>
+      <button data-filter="paused" class="chip"></button>
+      <button data-filter="complete" class="chip"></button>
+      <button data-filter="error" class="chip"></button>
+    </div>
+    <span class="spacer"></span>
+    <span id="sel-count" class="muted"></span>
+    <button id="batch-pause" data-i18n="batchPause">⏸ Pause selected</button>
+    <button id="batch-resume" data-i18n="batchResume">▶ Resume selected</button>
+    <button id="batch-remove" class="danger" data-i18n="batchRemove">✕ Remove selected</button>
+    <label class="bar-label check-inline" title="">
+      <input type="checkbox" id="notify-done"> <span data-i18n="notifyDone">Notify when done</span></label>
+  </section>
+
+  <main id="listwrap">
+    <div class="row head">
+      <span><input type="checkbox" id="select-all" title="Select all shown"></span>
+      <span data-i18n="colName">Name</span>
+      <span data-i18n="colSize">Size</span>
+      <span data-i18n="colProgress">Progress</span>
+      <span data-i18n="colSpeed">Speed ↓ / ↑</span>
+      <span data-i18n="colEta">Time left</span>
+      <span data-i18n="colStatus">Status</span>
+      <span></span>
+    </div>
+    <div id="rows"></div>
+    <div id="empty" class="empty-note"></div>
+  </main>
+
+  <section id="detail" class="hidden">
+    <div id="detail-head">
+      <b id="detail-title"></b>
+      <span class="spacer"></span>
+      <button id="detail-folder" data-i18n="openFolder">Open folder</button>
+      <button id="detail-close" data-i18n="closeBtn">Close</button>
+    </div>
+    <div id="detail-grid"></div>
+    <div id="detail-files"></div>
+  </section>
+
+  <footer id="statusbar">
+    <span id="summary" class="muted"></span>
+    <span class="spacer"></span>
+    <span id="version">omatorrent-v3 · v0.3.0</span>
+  </footer>
+</div>
+
+<div id="progress-wrap" class="hidden">
+  <div id="progress-title"></div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="progress-text"></div>
+  <button id="progress-close" class="hidden">✕</button>
+</div>
+
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div id="modal-btns"></div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
